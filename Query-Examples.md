@@ -1,0 +1,29 @@
+## Basic Query
+  Query Options
+- Select : Specify the array of fields you want returned - should use to improve performance
+- OrderBy : Array of fields to order by
+- Filter : Standard OData filter syntax http://bit.ly/1Q6KEBh
+- IncludeCount : Set to true if you want the count included in your results
+- Top : Set the number of records to return e.g. I just want 500 would be Top:500
+- Skip : Currently not supported by CRM and will result in an error if specified
+- SystemQuery : allows you to specify a saved query ID to run e.g. SystemQuery:guid
+- UserQuery : allows you to specify a user saved query ID to run e.g. UserQuery:guid
+- FetchXML : specify unencoded fetch xml , the API will encode it for you
+
+### JavaScript Example
+````javascript
+           
+            var queryOptions = { Top:10 , 
+                                 FormattedValues:true, 
+                                 Select:['field1','field2'], 
+                                 Filter:'field eq <value>',
+                                 OrderBy:['name']};
+            
+            crmAPI.GetList("accounts",queryOptions).then (
+                function (response){
+                   
+                    PopulateOutput(response);
+
+                 }, 
+                 function(error){});
+````
