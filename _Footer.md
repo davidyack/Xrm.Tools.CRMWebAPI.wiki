@@ -1,1 +1,1 @@
-Dynamics CRM Web API   Query Examples
+Dynamics CRM Web API  
