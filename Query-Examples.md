@@ -27,3 +27,13 @@
                  }, 
                  function(error){});
 ````
+### Example using a CRM Web API Query Function 
+In this example we use a filter on BirthDate and are using the Between function to look for people born betwee
+````javascript
+           
+       var queryOptions = { Top:10 , 
+            FormattedValues:true, 
+            Select:['field1','field2'], 
+            Filter:'Microsoft.Dynamics.CRM.Between(PropertyName='birthdate',PropertyValues=["1979-01-01","1989-12-31"])',
+            OrderBy:['name']};
+````
