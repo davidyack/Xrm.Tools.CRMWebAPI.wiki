@@ -1,6 +1,7 @@
 ## Basic Query
   Query Options
 - Select : Specify the array of fields you want returned - should use to improve performance
+- FormattedValues:  Indicate you want formatted values also returned with the results
 - OrderBy : Array of fields to order by
 - Filter : Standard OData filter syntax http://bit.ly/1Q6KEBh
 - IncludeCount : Set to true if you want the count included in your results
