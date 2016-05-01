@@ -9,7 +9,7 @@
 - Skip : Currently not supported by CRM and will result in an error if specified
 - SystemQuery : allows you to specify a saved query ID to run e.g. SystemQuery:guid
 - UserQuery : allows you to specify a user saved query ID to run e.g. UserQuery:guid
-- FetchXML : specify unencoded fetch xml , the API will encode it for you
+- FetchXml : specify unencoded fetch xml , the API will encode it for you
 
 ### JavaScript Example
 ````javascript
