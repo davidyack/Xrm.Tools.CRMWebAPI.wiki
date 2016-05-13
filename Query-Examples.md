@@ -53,7 +53,9 @@ In this example we use a Expand to retrieve the top 5 users of a business unit, 
          OrderBy:['createdon asc'],
          Top:5
         }];     
-      crmAPI.Get("businessunits",buresult.businessunitid.businessunitid,queryOptionsBU).then(function (result)
+      crmAPI.Get("businessunits",
+               buresult.businessunitid.businessunitid,
+                 queryOptionsBU).then(function (result)
            {
                console.log("retrieved business unit");
            });
