@@ -42,8 +42,9 @@ the specified dates
 ````
 ### Example using the Expand query option
 In this example we use a Expand to retrieve the top 5 users of a business unit, selecting only specific properties from the user
+
 ````javascript
-           
+   // JavaScript Example       
       var queryOptionsBU = {
       FormattedValues:true,
       Expand:[
@@ -59,4 +60,25 @@ In this example we use a Expand to retrieve the top 5 users of a business unit, 
            {
                console.log("retrieved business unit");
            });
-         ````
+````
+
+```csharp
+//C# example
+CRMGetListOptions buOptions = new CRMGetListOptions()
+{
+    Expand = new CRMExpandOptions[]
+       { new CRMExpandOptions()
+            { Property="business_unit_system_users",
+              Select = new string[] { "systemuserid","fullname" },
+              Filter = "systemuserid ne " + whoamiResults.UserId,
+              OrderBy = new string[] {"createdon asc"},
+              Top=5
+
+            }
+       }
+};
+var buResult = await api.Get("businessunits",
+     Guid.Parse(userResults.businessunitid.businessunitid),
+      QueryOptions: buOptions);
+
+```
