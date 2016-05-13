@@ -10,6 +10,7 @@
 - SystemQuery : allows you to specify a saved query ID to run e.g. SystemQuery:guid
 - UserQuery : allows you to specify a user saved query ID to run e.g. UserQuery:guid
 - FetchXml : specify unencoded fetch xml , the API will encode it for you
+- Expand : specify an array of properties to expand - see example below
 
 ### JavaScript Example
 ````javascript
@@ -29,7 +30,8 @@
                  function(error){});
 ````
 ### Example using a CRM Web API Query Function 
-In this example we use a filter on BirthDate and are using the Between function to look for people born betwee
+In this example we use a filter on BirthDate and are using the Between function to look for people born between 
+the specified dates
 ````javascript
            
        var queryOptions = { Top:10 , 
@@ -37,4 +39,24 @@ In this example we use a filter on BirthDate and are using the Between function 
             Select:['field1','field2'], 
             Filter:'Microsoft.Dynamics.CRM.Between(PropertyName='birthdate',PropertyValues=["1979-01-01","1989-12-31"])',
             OrderBy:['name']};
+````
+### Example using the Expand query option
+In this example we use a Expand to retrieve the top 5 users of a business unit, selecting only specific properties from the user
+````javascript
+crmAPI.Get("systemusers",result.UserId,queryOptionsUser).then(function (buresult)
+  {              
+      var queryOptionsBU = {
+      FormattedValues:true,
+      Expand:[
+        {Property:'business_unit_system_users', 
+         Select:['systemuserid','fullname'], 
+         Filter:'systemuserid ne ' + result.UserId, 
+         OrderBy:['createdon asc'],
+         Top:5
+        }];     
+      crmAPI.Get("businessunits",buresult.businessunitid.businessunitid,queryOptionsBU).then(function (busersresult)
+           {
+                    console.log("retrieved business unit");
+                });
+            });
 ````
