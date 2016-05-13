@@ -43,20 +43,18 @@ the specified dates
 ### Example using the Expand query option
 In this example we use a Expand to retrieve the top 5 users of a business unit, selecting only specific properties from the user
 ````javascript
-crmAPI.Get("systemusers",result.UserId,queryOptionsUser).then(function (buresult)
-  {              
+           
       var queryOptionsBU = {
       FormattedValues:true,
       Expand:[
         {Property:'business_unit_system_users', 
          Select:['systemuserid','fullname'], 
-         Filter:'systemuserid ne ' + result.UserId, 
+         Filter:'systemuserid ne ' + UserId, 
          OrderBy:['createdon asc'],
          Top:5
         }];     
-      crmAPI.Get("businessunits",buresult.businessunitid.businessunitid,queryOptionsBU).then(function (busersresult)
+      crmAPI.Get("businessunits",buresult.businessunitid.businessunitid,queryOptionsBU).then(function (result)
            {
-                    console.log("retrieved business unit");
-                });
-            });
-````
+               console.log("retrieved business unit");
+           });
+         ````
