@@ -19,3 +19,16 @@ In this example an Account is created, so is the Primary Contact, an Opportunity
 
  Guid createdID = await api.Create("accounts", account);
 ````
+### Node JS example of creating a task and associating it with an Opportunity
+Notice the use of odata.bind to set the N:1 to the opportunity - the name regardingobjectid_opportunity was found using the API metadata and reviewing the navigation properties
+````
+var newTask = {"subject":"Follow-up Task",
+               "scheduledstart":"2016-05-26T06:00:00.000Z",
+               "prioritycode":2,
+               "regardingobjectid_opportunity@odata.bind":"/opportunities(BE0D0283-5BF2-E311-945F-6C3BE5A8DD64)"};
+
+crmAPI.Create("tasks", newTask)
+		.then(function(result) {
+}, function(error){ console.log(error)});
+
+````
