@@ -1,6 +1,6 @@
 ### Node JS example of qualifying a lead
 ````
-api.Create("leads",{subject:'test lead', firstname:'Dave', lastname:'Yack5'}).then(function(leadID)
+api.Create("leads",{subject:'test lead', firstname:'John', lastname:'Smith'}).then(function(leadID)
 {
     console.log('Lead Id is ' + leadID);
 
