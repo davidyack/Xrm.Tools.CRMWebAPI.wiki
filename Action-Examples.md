@@ -20,3 +20,15 @@ api.Create("leads",{subject:'test lead', firstname:'John', lastname:'Smith'}).th
 );
 
 ````
+### Node JS example of adding a Web Resource to a Solution
+````
+var actionParams = { 
+    'ComponentId':'9D084652-9BD3-E611-8106-C4346BB59828' ,
+    'ComponentType':61,
+    'SolutionUniqueName':'test',  
+    'AddRequiredComponents':false,
+    'IncludedComponentSettingsValues':null
+};
+api.ExecuteAction('AddSolutionComponent',actionParams).then(function(results)
+        {console.log(results)},function(error){console.log(error)});
+````
