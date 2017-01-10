@@ -39,6 +39,7 @@ var actionParams = {
     'EntityId':'1BF8108F-FF95-E421-80DA-00155D28E90E'    
 };
 crmAPI.ExecuteAction('Microsoft.Dynamics.CRM.ExecuteWorkflow',
-        actionParams,"workflows","3F841295-5EBE-4230-9EAB-B562E726B188").then(function(results)
-            {console.log(results); },function(error){console.log('Error Launching workflow ' + error)});
+        actionParams,"workflows","3F841295-5EBE-4230-9EAB-B562E726B188").then(
+                 function(results){console.log(results); },
+               function(error){console.log(error)});
 ````
