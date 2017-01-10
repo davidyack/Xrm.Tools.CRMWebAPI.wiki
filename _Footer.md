@@ -1,1 +1,1 @@
-Dynamics CRM Web API  
+Dynamics 365 Web API  
