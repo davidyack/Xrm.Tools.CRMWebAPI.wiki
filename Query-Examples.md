@@ -84,3 +84,17 @@ var buResult = await api.Get("businessunits",
       QueryOptions: buOptions);
 
 ```
+### Example using Entity Change Tracking
+In this example the query is performed with TrackChanges=true.  This requires that Entity Change Tracking is enabled for the entity that is being queried.  The first GetList will return all records plus a TrackChangesLink in the results.  That TrackChangesLink must be passed on the next GetList which will return only the changed records
+
+```csharp
+//C# example
+var results = await api.GetList("accounts", 
+                   new Requests.CRMGetListOptions() { TrackChanges=true, FormattedValues = true });
+
+ results = await api.GetList("accounts", 
+            new Requests.CRMGetListOptions() { TrackChanges = true, 
+                TrackChangesLink=results.TrackChangesLink, FormattedValues = true });
+
+```
+
