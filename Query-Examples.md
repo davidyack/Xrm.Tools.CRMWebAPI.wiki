@@ -11,6 +11,8 @@
 - UserQuery : allows you to specify a user saved query ID to run e.g. UserQuery:guid
 - FetchXml : specify unencoded fetch xml , the API will encode it for you
 - Expand : specify an array of properties to expand - see example below
+- TrackChanges : request change tracking on query, will result in TrackChangesLink being populated in results
+- TrackChangesLink : query is a delta only query - should not be populated on first query 
 
 ### JavaScript Example
 ````javascript
